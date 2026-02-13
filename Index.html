@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Himanshu Gulaty | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Himanshu Gulaty - Cyber Security and Java Developer." />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --bg-alt: #11141c;
+      --primary: #4f8cff;
+      --accent: #18d1b8;
+      --text: #f5f5f5;
+      --muted: #a5a7b3;
+      --card: #151926;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #1b2540 0, #05060a 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 6, 10, 0.9);
+      border-bottom: 1px solid rgba(79, 140, 255, 0.25);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .nav-name {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: 2rem;
+      padding: 2.5rem 0 2rem;
+    }
+    @media (min-width: 800px) {
+      .hero {
+        grid-template-columns: 3fr 2fr;
+        align-items: center;
+      }
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 209, 184, 0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      background: rgba(10, 12, 16, 0.7);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin: 0.75rem 0 0.5rem;
+    }
+    .hero h1 span {
+      color: var(--primary);
+    }
+    .hero-sub {
+      color: var(--muted);
+      max-width: 32rem;
+      font-size: 0.95rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin: 1.5rem 0 1.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(79, 140, 255, 0.5);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    .btn-outline:hover {
+      background: rgba(79, 140, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #222b42 0, #101320 55%);
+      border-radius: 18px;
+      padding: 1.5rem;
+      border: 1px solid rgba(79, 140, 255, 0.4);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+    }
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.9);
+      border: 1px solid rgba(165, 167, 179, 0.35);
+      color: var(--muted);
+    }
+
+    /* Section */
+    section {
+      margin-top: 2.5rem;
+    }
+    section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 800px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(35, 43, 71, 0.95);
+    }
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.9);
+      border: 1px solid rgba(79, 140, 255, 0.4);
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 2px solid rgba(79, 140, 255, 0.4);
+      margin-left: 0.5rem;
+      padding-left: 1rem;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.2rem;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.18rem;
+      top: 0.15rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.3);
+    }
+    .timeline-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .timeline-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(35, 43, 71, 0.95);
+      padding: 1rem 1.25rem 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      background: #05060a;
+      margin-top: 2rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-circle">H</div>
+        <div class="nav-name">Himanshu Gulaty</div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#training">Training</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div>
+        <span class="tag">Cyber Security & Java Developer</span>
+        <h1>Hi, I'm <span>Himanshu</span>.</h1>
+        <p class="hero-sub">
+          I am a Computer Science undergrad at Lovely Professional University, building secure software with Java and C++ while exploring cyber security, network defense, and Android development. [file:1]
+        </p>
+
+        <div class="hero-meta">
+          <div><strong>Location:</strong> Chandigarh, India</div>
+          <div><strong>Degree:</strong> B.Tech CSE (2023–present)</div>
+          <div><strong>Focus:</strong> Cyber Security, Java, Android</div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <!-- CV BUTTON WITH YOUR GOOGLE DRIVE LINK -->
+          <a
+            href="https://drive.google.com/file/d/1JAcoUaQVjC_tX6SI_4IZiuQtFFR83mbh/view?usp=sharing"
+            class="btn btn-outline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Download CV
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>Quick Snapshot</h2>
+        <div class="badge-grid">
+          <span class="badge">C++</span>
+          <span class="badge">Java</span>
+          <span class="badge">Kotlin</span>
+          <span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+          <span class="badge">TryHackMe</span>
+          <span class="badge">Wireshark</span>
+          <span class="badge">Maltego</span>
+          <span class="badge">VS Code</span>
+          <span class="badge">Problem Solving</span>
+          <span class="badge">Teamwork</span>
+          <span class="badge">Leadership</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="section-sub">Core technical and professional skills aligned with security-focused software development. [file:1]</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Technical Skills</div>
+          </div>
+          <div class="card-body">
+            <strong>Languages:</strong> C++, Java, Kotlin. [file:1]<br />
+            <strong>Web:</strong> HTML, CSS. [file:1]<br />
+            <strong>Security & Tools:</strong> TryHackMe, Maltego, Wireshark, VS Code. [file:1]
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Soft Skills</div>
+          </div>
+          <div class="card-body">
+            Problem-Solving, Teamwork, Adaptability, and Leadership developed through hackathons, coursework, and collaborative projects. [file:1]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="section-sub">Hands-on work that combines programming with security and reliability. [file:1]</p>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">File Integrity Checker</div>
+          <div class="card-meta">July 2025 · Java, Hashlib, SHA-256</div>
+        </div>
+        <div class="card-body">
+          Built a cryptographic hash-based File Integrity Checker to detect unauthorized file changes and strengthen data security and system trust. [file:1]
+          Gained practical experience with hashing algorithms, file I/O, and secure coding, implementing checksum comparison and alert mechanisms to quickly identify file tampering and validate integrity. [file:1]
+          <div class="pill-row">
+            <span class="pill">SHA-256</span>
+            <span class="pill">Checksum</span>
+            <span class="pill">Security</span>
+            <span class="pill">Java</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training -->
+    <section id="training">
+      <h2>Training</h2>
+      <p class="section-sub">Formal training focused on foundational and practical cyber security skills. [file:1]</p>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Cyber Security Essential</div>
+          <div class="card-meta">Lovely Professional University · June 2025</div>
+        </div>
+        <div class="card-body">
+          Learned key cyber security principles, sharpening threat awareness and understanding of common attack surfaces. [file:1]
+          Practiced using basic security tools, incident handling steps, and safe-use guidelines to recognize and reduce common risks in network and system environments. [file:1]
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates">
+      <h2>Certificates</h2>
+      <p class="section-sub">Credentials that reflect my learning in cyber security and Android development. [file:1]</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Cyber Security (Self-Paced)</div>
+            <div class="card-meta">GeeksforGeeks · January 2025</div>
+          </div>
+          <div class="card-body">
+            Completed a self-paced program covering security concepts, common vulnerabilities, and defensive strategies for safer software and network practices. [file:1]
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Android App Development</div>
+            <div class="card-meta">Meta · Date as per certificate</div>
+          </div>
+          <div class="card-body">
+            Gained foundational Android development skills with Kotlin and Java, including app structure, UI building, and integration with modern Android tools. [file:1]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements">
+      <h2>Achievements</h2>
+      <p class="section-sub">Hackathon experiences that strengthened my problem-solving and collaboration under pressure. [file:1]</p>
+
+      <div class="card">
+        <div class="card-body">
+          <ul style="margin-left:1rem; padding-left:0.2rem; list-style:disc; font-size:0.9rem; color:var(--muted);">
+            <li>
+              Participated in ByteBash Web 2.0 Hackathon at Lovely Professional University among 5k+ participants, showcasing web and problem-solving skills. [file:1]
+            </li>
+            <li>
+              Took part in Code-A-Haunt Hackathon 2024 at LPU, competing with 4k+ participants in security-focused challenges and collaborative coding. [file:1]
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <p class="section-sub">Academic background focused on Computer Science and strong fundamentals. [file:1]</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-title">Bachelor of Technology – Computer Science and Engineering</div>
+          <div class="timeline-meta">
+            Lovely Professional University, Punjab · CGPA: 4.83 · August 2023 – Present [file:1]
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-title">Intermediate</div>
+          <div class="timeline-meta">
+            Raja Ram Shah College, Raxaul, Bihar · Percentage: 65% · April 2020 – March 2022 [file:1]
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-title">Matriculation</div>
+          <div class="timeline-meta">
+            The Chandrasheel School, Raxaul, Bihar · Percentage: 76% · April 2019 – March 2020 [file:1]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="section-sub">Open to internships, security projects, and collaborative development work. [file:1]</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-body">
+            <strong>Email:</strong> <a href="mailto:himanshusingh91@gmail.com">himanshusingh91@gmail.com</a><br />
+            <strong>Mobile:</strong> <a href="tel:+919065897764">+91-9065897764</a><br />
+            <strong>Location:</strong> Chandigarh, India
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <strong>GitHub:</strong>
+            <a href="https://github.com/himanshugulaty" target="_blank" rel="noreferrer">
+              github.com/himanshugulaty
+            </a><br />
+            <strong>LinkedIn:</strong>
+            <a href="https://www.linkedin.com/in" target="_blank" rel="noreferrer">
+              linkedin.com/in
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#about">Top</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>© <span id="year"></span> Himanshu Gulaty. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
